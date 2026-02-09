@@ -1,0 +1,75 @@
+
+!apt-get install openjdk-17-jdk -y
+import os
+os.environ["JAVA_HOME"] = "/usr/lib/jvm/java-17-openjdk-amd64"
+
+#  Install required packages
+!pip install -q sumy nltk langdetect language-tool-python
+
+#  Download punkt for NLTK
+import nltk
+nltk.download('punkt', download_dir='/usr/local/nltk_data')
+nltk.data.path.append('/usr/local/nltk_data')
+
+#  Import libraries
+from sumy.parsers.plaintext import PlaintextParser
+from sumy.nlp.tokenizers import Tokenizer
+from sumy.summarizers.lsa import LsaSummarizer
+from langdetect import detect
+import language_tool_python
+import re
+
+#  Initialize grammar checker
+tool = language_tool_python.LanguageTool('en-US')
+
+#  Auto classify content
+def classify_content(text):
+    text_lower = text.lower()
+    if "survey" in text_lower or "respond" in text_lower or "form" in text_lower:
+        return "Survey"
+    elif "breaking" in text_lower or "report" in text_lower or "headline" in text_lower:
+        return "News"
+    elif "experience" in text_lower or "journey" in text_lower or "opinion" in text_lower:
+        return "Blog"
+    elif len(text.split()) > 200:
+        return "Blog"
+    else:
+        return "General"
+
+#  Summarize function
+def summarize_text(text):
+    parser = PlaintextParser.from_string(text, Tokenizer("english"))
+    summarizer = LsaSummarizer()
+    summary = summarizer(parser.document, sentences_count=3)
+    return " ".join(str(sentence) for sentence in summary)
+
+# Grammar checker
+def correct_text(text):
+    matches = tool.check(text)
+    corrected = language_tool_python.utils.correct(text, matches)
+    return corrected, matches
+
+#  User input
+user_input = input("Enter your content here:\n")
+
+#  Content detection
+content_type = classify_content(user_input)
+print(f"\n🔍 Detected Content Type: {content_type}\n")
+
+#  Output based on content
+if content_type in ["Blog", "News"]:
+    print("📝 Summary:\n")
+    summary = summarize_text(user_input)
+    print(summary)
+elif content_type in ["Survey", "General"]:
+    print("✅ Grammar Suggestions:\n")
+    corrected, issues = correct_text(user_input)
+    print("Corrected Text:\n", corrected)
+    if issues:
+        print("\nMistakes Found:")
+        for match in issues[:5]:
+            print(f"• {match.ruleIssueType} → {match.message}")
+    else:
+        print("No significant issues found.")
+else:
+    print("⚠️ Couldn't determine action.")
