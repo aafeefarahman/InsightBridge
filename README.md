@@ -1,11 +1,11 @@
 
-# Insight Bridge🌉
+# Insight Bridge
 
 *A smart bridge between raw text and clear understanding*
 
 ---
 
-## Quick Overview🔍 
+## Quick Overview 
 
 **Insight Bridge** is a Python-based NLP tool that automatically identifies the type of user input text and then performs the most suitable action — either **text summarization** or **grammar correction**.
 
@@ -18,7 +18,7 @@ This project demonstrates how multiple NLP libraries can be integrated into one 
 
 ---
 
-## About Insight Bridge✨
+## About Insight Bridge
 
 Insight Bridge is a small but practical Python project that helps us understand text automatically.
 Instead of asking the user what they want to do, the tool first **understands the content** and then decides whether the text should be summarized or grammar-checked.
@@ -31,7 +31,7 @@ The goal of Insight Bridge is to build a clear bridge between unstructured text 
 
 ---
 
-##  Why the name *Insight Bridge*❔
+##  Why the name *Insight Bridge?*
 
 Because this tool connects:
 
@@ -43,7 +43,7 @@ It literally builds a bridge between text and understanding.
 
 ---
 
-## Features🚀
+## Features
 
 * Automatic content classification
 * Blog and News summarization (LSA based)
@@ -53,7 +53,7 @@ It literally builds a bridge between text and understanding.
 
 ---
 
-## Technologies and libraries used🔧
+## Technologies and libraries used
 
 * Python
 * NLP Toolkit (NLTK)
@@ -64,7 +64,7 @@ It literally builds a bridge between text and understanding.
 
 ---
 
-## Installation and setup⚙️
+## Installation and setup
 
 Install Java (required for grammar checking):
 
@@ -95,7 +95,7 @@ nltk.data.path.append('/usr/local/nltk_data')
 
 ---
 
-##  How to run the project▶️
+##  How to run the project
 
 After running the script, you will be asked:
 
@@ -113,7 +113,7 @@ The system will automatically:
 
 ---
 
-## Working flow of Insight Bridge🔄
+## Working flow of Insight Bridge
 
 ```
 User Input
@@ -129,7 +129,7 @@ Final Output
 
 ---
 
-## Main components of the code🧩
+## Main components of the code
 
 ### classify_content(text)
 
@@ -165,7 +165,7 @@ This function:
 
 ---
 
-## Output behaviour📌
+## Output behaviour
 
 | Detected content type | Action performed   |
 | --------------------- | ------------------ |
@@ -176,7 +176,7 @@ This function:
 
 ---
 
-## Example🧪
+## Example
 
 Input:
 
@@ -189,7 +189,7 @@ Output: Corrected sentence with grammar improvements.
 
 ---
 
-## Why this project is useful❔
+## Why this project is useful?
 
 Insight Bridge can be used for:
 
@@ -201,7 +201,7 @@ Insight Bridge can be used for:
 
 ---
 
-## Important notes⚠️
+## Important notes
 
 * The content classification is rule-based and not machine-learning based.
 * Summarization quality depends on the structure and clarity of the input text.
@@ -209,7 +209,7 @@ Insight Bridge can be used for:
 
 ---
 
-## Future scope🌱
+## Future scope
 
 * Machine-learning based content classification
 * User-controlled summary length
@@ -219,7 +219,7 @@ Insight Bridge can be used for:
 
 ---
 
-## Final note✅
+## Final note
 
 **Insight Bridge** is a simple yet meaningful NLP project that shows how text understanding, classification, summarization and grammar correction can be combined into a single intelligent pipeline.
 
